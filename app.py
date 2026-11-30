@@ -1,9 +1,10 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
 from xgboost import XGBClassifier
+
+from pathlib import Path
 
 st.set_page_config(
     page_title="GridGuard AI",
@@ -12,12 +13,17 @@ st.set_page_config(
 )
 
 # Load ML models
+# Load ML models
 @st.cache_resource
 def load_models():
+    base_dir = Path(__file__).resolve().parent
+
     xgb = XGBClassifier()
-    xgb.load_model("/content/xgboost_theft_model.json")
-    iso = joblib.load("/content/isolation_forest_model.pkl")
-    scaler = joblib.load("/content/minmax_scaler.pkl")
+    xgb.load_model(str(base_dir / "xgboost_theft_model.json"))
+
+    iso = joblib.load(base_dir / "isolation_forest_model.pkl")
+    scaler = joblib.load(base_dir / "minmax_scaler.pkl")
+
     return xgb, iso, scaler
 
 st.title("⚡ GridGuard AI")
